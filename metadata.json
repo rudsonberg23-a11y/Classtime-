@@ -1,0 +1,8 @@
+{
+  "name": "Agenda 2º C Enfermagem",
+  "description": "Calendário escolar interativo e horário colaborativo em tempo real para a 2ª série C de Enfermagem do Ensino Médio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

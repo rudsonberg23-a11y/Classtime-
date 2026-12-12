@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Public classmate profile within 2ª Série C de Enfermagem (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "turma": {
+          "type": "string",
+          "enum": ["2C_ENFERMAGEM"]
+        },
+        "avatarColor": {
+          "type": "string",
+          "enum": ["coral", "amber", "emerald", "sky", "pink", "violet"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "turma", "avatarColor", "createdAt", "updatedAt"]
+    },
+    "StudentPrivate": {
+      "title": "StudentPrivate",
+      "description": "Owner-only private account metadata for a student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "ScheduleSlot": {
+      "title": "ScheduleSlot",
+      "description": "One of the 9 daily class periods from Monday to Friday for 2ª Série C (no room number).",
+      "type": "object",
+      "properties": {
+        "turma": {
+          "type": "string",
+          "enum": ["2C_ENFERMAGEM"]
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["segunda", "terca", "quarta", "quinta", "sexta"]
+        },
+        "period": {
+          "type": "number"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "teacher": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["coral", "amber", "emerald", "sky", "pink", "violet", "teal", "orange", "indigo"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "turma",
+        "dayOfWeek",
+        "period",
+        "startTime",
+        "endTime",
+        "subject",
+        "teacher",
+        "colorKey",
+        "updatedByUid",
+        "updatedByName",
+        "updatedAt"
+      ]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Class activity or item to bring for a specific weekday/date and optional subject.",
+      "type": "object",
+      "properties": {
+        "turma": {
+          "type": "string",
+          "enum": ["2C_ENFERMAGEM"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "enum": ["segunda", "terca", "quarta", "quinta", "sexta"]
+        },
+        "dateStr": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "turma",
+        "title",
+        "dayOfWeek",
+        "dateStr",
+        "subject",
+        "notes",
+        "completed",
+        "authorUid",
+        "authorName",
+        "updatedByUid",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolEvent": {
+      "title": "SchoolEvent",
+      "description": "School or class event displayed on the interactive calendar.",
+      "type": "object",
+      "properties": {
+        "turma": {
+          "type": "string",
+          "enum": ["2C_ENFERMAGEM"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateStr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "timeStr": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "category": {
+          "type": "string",
+          "enum": ["escolar", "enfermagem", "evento", "aviso"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "turma",
+        "title",
+        "dateStr",
+        "timeStr",
+        "category",
+        "description",
+        "authorUid",
+        "authorName",
+        "updatedByUid",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/studentProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Public classmate profile for 2ª Série C de Enfermagem."
+    },
+    "/studentPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/StudentPrivate" },
+      "description": "Private PII record restricted strictly to the profile owner."
+    },
+    "/scheduleSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/ScheduleSlot" },
+      "description": "Editable 9-period Monday-Friday schedule slots shared in real time by 2ª Série C."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "Student-entered daily/subject activities and items to bring."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/SchoolEvent" },
+      "description": "Class and school events displayed on the interactive calendar."
+    }
+  }
+}
